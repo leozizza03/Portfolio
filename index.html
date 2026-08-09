@@ -2,275 +2,220 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYBE — Own the Edge, Keep the Vibe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Zizza — Graphic &amp; Digital Design</title>
+<meta name="description" content="Portfolio di Leonardo Zizza, graphic &amp; digital designer con base a Brescia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="shell">
-
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="logo"><span>VYBE</span></div>
-    <div class="nav-links">
-      <a href="#shop">Shop</a>
-      <a href="#collections">Collections</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="nav-tools">
-      <button class="icon-btn burger" aria-label="Menu">
-        <svg width="17" height="13" viewBox="0 0 17 13" fill="none"><path d="M1 1h15M1 6.5h15M1 12h15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <button class="icon-btn" aria-label="Cerca">
-        <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="7.8" cy="7.8" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M12.3 12.3 16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-      <div class="avatar-pill">
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Profilo">
-        <svg width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1 1l4.5 4.5L1 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </div>
-      <button class="cart">
-        <span class="bag">
-          <svg width="14" height="15" viewBox="0 0 14 15" fill="none"><path d="M1.2 4.6h11.6l-.9 8.2a1.2 1.2 0 0 1-1.2 1.1H3.3a1.2 1.2 0 0 1-1.2-1.1L1.2 4.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M4.6 4.6V3.4a2.4 2.4 0 1 1 4.8 0v1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </span>
-        1 product
-      </button>
-    </div>
-  </nav>
-
-  <!-- HEADLINE -->
-  <div class="headline">
-    <svg class="swoosh" viewBox="0 0 400 300" fill="none" aria-hidden="true">
-      <path d="M200 12 C150 120 120 200 96 288 C160 250 240 250 304 288 C280 200 250 120 200 12Z" fill="#f2c6c5"/>
-    </svg>
-    <div class="row"><span class="script">Own the</span><span class="mega">Edge</span></div>
-    <div class="row row-2"><span class="script">Keep the</span><span class="mega">Vibe</span></div>
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <span class="preloader__name">LEONARDO ZIZZA</span>
+    <span class="preloader__count" id="preCount">0</span>
   </div>
-
-  <!-- HERO -->
-  <header class="hero">
-    <svg class="waves" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="46" stroke-linecap="round">
-        <path d="M110 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-        <path d="M260 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-        <path d="M410 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-        <path d="M560 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-        <path d="M710 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-        <path d="M860 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-        <path d="M1010 250 q0 -120 60 -120 q60 0 60 120 v340"/>
-      </g>
-    </svg>
-
-    <div class="hero-copy">
-      <div class="eyebrow">New Arrivals</div>
-      <h1>Where Art Meets your Style</h1>
-      <p class="sub">Step into the future of streetwear today.</p>
-      <a class="drops" href="#shop">
-        <span class="arrow">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 14V2M8 2 3 7M8 2l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        New Drops
-      </a>
-    </div>
-
-    <div class="model">
-      <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80" alt="Modella con felpa streetwear VYBE">
-    </div>
-
-    <div class="right-col">
-      <div class="features">
-        <div class="feature">
-          <span class="dot"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#fff" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-          Limited<br>Drops
-        </div>
-        <div class="feature">
-          <span class="dot"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.8Z" fill="#fff"/></svg></span>
-          Unique<br>Designs
-        </div>
-        <div class="feature">
-          <span class="dot"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8.6 1.6H14v5.4L7.4 13.6a1.4 1.4 0 0 1-2 0L2 10.2a1.4 1.4 0 0 1 0-2L8.6 1.6Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="4.6" r="1.1" fill="#fff"/></svg></span>
-          Future<br>Threads
-        </div>
-      </div>
-
-      <article class="featured">
-        <div class="label">Featured Product</div>
-        <div class="shot">
-          <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80" alt="Urban Vanguard Tee">
-        </div>
-        <h3>Urban Vanguard Tee</h3>
-        <p class="desc">Unmatched comfort.</p>
-        <div class="buy">
-          <span class="price">$26.72</span>
-          <button class="add" aria-label="Aggiungi al carrello">
-            <svg width="14" height="15" viewBox="0 0 14 15" fill="none"><path d="M1.2 4.6h11.6l-.9 8.2a1.2 1.2 0 0 1-1.2 1.1H3.3a1.2 1.2 0 0 1-1.2-1.1L1.2 4.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M4.6 4.6V3.4a2.4 2.4 0 1 1 4.8 0v1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </article>
-    </div>
-
-    <div class="rating">
-      <div class="stack">
-        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="">
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="">
-        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="">
-        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="">
-      </div>
-      <div class="rating-txt">★ Rated 5 Stars by<br>The Vybe Tribe</div>
-    </div>
-  </header>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Limited Drops</span><span>Streetwear Futures</span><span>Art on Fabric</span><span>Vybe Tribe</span>
-      <span>Limited Drops</span><span>Streetwear Futures</span><span>Art on Fabric</span><span>Vybe Tribe</span>
-    </div>
-  </div>
-
-  <!-- SHOP -->
-  <section class="block" id="shop">
-    <div class="sec-head">
-      <div>
-        <span class="tag">New Drops</span>
-        <h2>Shop the<br>Collection</h2>
-      </div>
-      <p>Capi in edizione limitata, stampati a mano e prodotti in piccole serie. Quando finiscono, finiscono.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div class="ph"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Urban Vanguard Tee"></div>
-        <div class="meta"><h4>Urban Vanguard Tee</h4><span class="p">$26.72</span></div>
-        <div class="sml">Cotone organico 240gsm</div>
-      </article>
-      <article class="card">
-        <div class="ph"><span class="badge">Hot</span><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Geo Wave Hoodie"></div>
-        <div class="meta"><h4>Geo Wave Hoodie</h4><span class="p">$74.90</span></div>
-        <div class="sml">Felpa oversize, garzata interna</div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=600&q=80" alt="Tribe Cargo Pants"></div>
-        <div class="meta"><h4>Tribe Cargo Pants</h4><span class="p">$58.00</span></div>
-        <div class="sml">Ripstop tecnico, vita elastica</div>
-      </article>
-      <article class="card">
-        <div class="ph"><span class="badge">Last 5</span><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=600&q=80" alt="Signal Beanie"></div>
-        <div class="meta"><h4>Signal Beanie</h4><span class="p">$19.50</span></div>
-        <div class="sml">Lana merino a coste</div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Static Print Tee"></div>
-        <div class="meta"><h4>Static Print Tee</h4><span class="p">$29.00</span></div>
-        <div class="sml">Stampa serigrafica a 4 colori</div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Edge Runner"></div>
-        <div class="meta"><h4>Edge Runner</h4><span class="p">$112.00</span></div>
-        <div class="sml">Suola in gomma riciclata</div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" alt="Vybe Crossbody"></div>
-        <div class="meta"><h4>Vybe Crossbody</h4><span class="p">$44.00</span></div>
-        <div class="sml">Nylon impermeabile</div>
-      </article>
-      <article class="card">
-        <div class="ph"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=600&q=80" alt="Neon Grid Crewneck"></div>
-        <div class="meta"><h4>Neon Grid Crewneck</h4><span class="p">$68.40</span></div>
-        <div class="sml">Fit boxy, spalle scese</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- COLLECTIONS -->
-  <section class="block" id="collections">
-    <div class="sec-head">
-      <div>
-        <span class="tag">Collections</span>
-        <h2>Tre mondi,<br>una sola vibe</h2>
-      </div>
-      <p>Ogni capsule nasce da una collaborazione con un artista diverso. Nessuna ristampa.</p>
-    </div>
-    <div class="cols">
-      <a class="col" href="#shop">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="Capsule Neo Tokyo">
-        <div class="cap"><h3>Neo Tokyo</h3><span>18 capi · SS26</span></div>
-      </a>
-      <a class="col" href="#shop">
-        <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80" alt="Capsule Concrete Bloom">
-        <div class="cap"><h3>Concrete Bloom</h3><span>11 capi · SS26</span></div>
-      </a>
-      <a class="col" href="#shop">
-        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80" alt="Capsule Analog Future">
-        <div class="cap"><h3>Analog Future</h3><span>9 capi · FW26</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="block" id="about">
-    <div class="about">
-      <div>
-        <span class="tag">About</span>
-        <h2>Nati in strada,<br>cresciuti in studio</h2>
-        <p>VYBE è partito nel 2021 da un garage e da una macchina serigrafica di seconda mano. L'idea era semplice: trattare una t-shirt come una tela, non come un prodotto di massa.</p>
-        <p>Oggi lavoriamo con artisti indipendenti di sei paesi, produciamo in piccole serie e stampiamo solo su cotone organico certificato. Niente sovrapproduzione, niente saldi di fine stagione.</p>
-        <div class="stats">
-          <div class="stat"><b>48k</b><span>Vybe Tribe</span></div>
-          <div class="stat"><b>32</b><span>Artisti coinvolti</span></div>
-          <div class="stat"><b>100%</b><span>Cotone organico</span></div>
-        </div>
-      </div>
-      <div class="about-media">
-        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80" alt="Lo studio VYBE">
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="block" id="contact">
-    <div class="contact">
-      <div>
-        <span class="tag" style="background:#fff;color:var(--red)">Contact</span>
-        <h2>Entra nella<br>Vybe Tribe</h2>
-        <p class="lead">Accesso anticipato ai drop, inviti agli eventi e una t-shirt in regalo al primo ordine.</p>
-        <ul>
-          <li>✉ hello@vybe.store</li>
-          <li>☎ +39 02 1234 5678</li>
-          <li>⚑ Via Tortona 12, Milano</li>
-        </ul>
-      </div>
-      <form onsubmit="event.preventDefault();this.reset();document.getElementById('ok').textContent='Fatto — ti scriviamo presto.';">
-        <div class="f2">
-          <input type="text" placeholder="Nome" required>
-          <input type="email" placeholder="Email" required>
-        </div>
-        <input type="text" placeholder="Oggetto">
-        <textarea placeholder="Scrivi qui il tuo messaggio..."></textarea>
-        <button class="submit" type="submit">Invia messaggio</button>
-        <div class="form-note" id="ok">Rispondiamo entro 24 ore.</div>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="f-logo">VYBE</div>
-    <div class="f-links">
-      <a href="#shop">Shop</a>
-      <a href="#collections">Collections</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="#">Instagram</a>
-      <a href="#">TikTok</a>
-    </div>
-    <div class="copy">© 2026 VYBE Studio — Own the Edge, Keep the Vibe.</div>
-  </footer>
-
+  <div class="preloader__bar"><i id="preBar"></i></div>
 </div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" id="cursor"><span id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__logo" data-cursor="link">LZ<span>*</span></a>
+  <nav class="nav__links">
+    <a href="#work">Progetti</a>
+    <a href="#about">Chi sono</a>
+    <a href="#contact">Contatti</a>
+  </nav>
+  <a href="mailto:hitodamaa26@gmail.com" class="btn btn--sm magnetic" data-cursor="link">Lavoriamo insieme</a>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#work">Progetti</a>
+  <a href="#about">Chi sono</a>
+  <a href="#contact">Contatti</a>
+  <a href="mailto:hitodamaa26@gmail.com" class="menu__mail">hitodamaa26@gmail.com</a>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero__frame">
+    <div class="hero__top">
+      <div class="hero__meta">
+        <span>Portfolio</span>
+        <span>Brescia, IT — 2026</span>
+      </div>
+      <div class="hero__logo">HITODAMAA<i>*</i></div>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="reveal-line"><em>GRAPHIC</em> &amp;</span>
+      <span class="reveal-line">DIGITAL</span>
+      <span class="reveal-line"><mark>DESIGN</mark></span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__name">Leonardo Zizza</p>
+      <div class="hero__cta">
+        <a href="#work" class="btn btn--dark magnetic" data-cursor="link">Guarda i progetti</a>
+        <a href="mailto:hitodamaa26@gmail.com" class="btn btn--ghost magnetic" data-cursor="link">Scrivimi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee">
+    <span>BRAND IDENTITY <i>*</i> DIGITAL DESIGN <i>*</i> ART DIRECTION <i>*</i> MOTION <i>*</i> EDITORIAL <i>*</i></span>
+    <span>BRAND IDENTITY <i>*</i> DIGITAL DESIGN <i>*</i> ART DIRECTION <i>*</i> MOTION <i>*</i> EDITORIAL <i>*</i></span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="grid">
+    <div class="card card--white about__intro reveal tilt">
+      <div class="ph ph--16x9"><span>La tua foto</span></div>
+      <h2 class="h2">CHI <mark class="mark--lime">SONO</mark></h2>
+      <p class="placeholder-note">[ Bio — da inserire ]</p>
+      <p>Scrivi qui due o tre righe su di te: il tuo approccio al progetto, i tipi di clienti con cui lavori e cosa ti diverte di più del mestiere. Sostituisci questo testo quando sei pronto.</p>
+    </div>
+
+    <div class="card card--purple about__stats reveal">
+      <h2 class="h2 h2--light">IN <span class="lime">NUMERI</span></h2>
+      <ul class="stats">
+        <li><b class="counter" data-target="5">0</b><span>anni di esperienza</span></li>
+        <li><b class="counter" data-target="40" data-suffix="+">0</b><span>progetti completati</span></li>
+        <li><b class="counter" data-target="20" data-suffix="+">0</b><span>clienti felici</span></li>
+      </ul>
+      <p class="placeholder-note placeholder-note--light">[ Numeri segnaposto — aggiornali ]</p>
+    </div>
+
+    <div class="card card--orange about__quote reveal">
+      <p>“Il design non deve solo funzionare: deve <span class="hl">farsi ricordare</span>.”</p>
+    </div>
+
+    <div class="card card--lime about__skills reveal tilt">
+      <h3 class="h3">COSA FACCIO</h3>
+      <ul class="chips">
+        <li>Brand Identity</li><li>Logo Design</li><li>Web &amp; UI</li>
+        <li>Editorial</li><li>Social Content</li><li>Art Direction</li>
+        <li>Motion</li><li>Packaging</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work">
+  <div class="work__head">
+    <h2 class="h2">SELECTED <mark>WORK</mark></h2>
+    <div class="filters" id="filters">
+      <button class="filter is-active" data-filter="all" data-cursor="link">Tutti</button>
+      <button class="filter" data-filter="branding" data-cursor="link">Branding</button>
+      <button class="filter" data-filter="digital" data-cursor="link">Digital</button>
+      <button class="filter" data-filter="editorial" data-cursor="link">Editorial</button>
+      <button class="filter" data-filter="motion" data-cursor="link">Motion</button>
+    </div>
+  </div>
+
+  <div class="projects" id="projects">
+    <article class="project reveal tilt" data-cat="branding" data-cursor="view">
+      <div class="ph ph--4x3 ph--purple"><span>Immagine progetto</span></div>
+      <div class="project__body">
+        <span class="project__cat">Branding</span>
+        <h3>Progetto Uno</h3>
+        <p>Cliente — 2026. Una riga di descrizione da sostituire.</p>
+      </div>
+      <span class="project__arrow">↗</span>
+    </article>
+
+    <article class="project reveal tilt" data-cat="digital" data-cursor="view">
+      <div class="ph ph--4x3 ph--orange"><span>Immagine progetto</span></div>
+      <div class="project__body">
+        <span class="project__cat">Digital</span>
+        <h3>Progetto Due</h3>
+        <p>Cliente — 2026. Una riga di descrizione da sostituire.</p>
+      </div>
+      <span class="project__arrow">↗</span>
+    </article>
+
+    <article class="project reveal tilt" data-cat="editorial" data-cursor="view">
+      <div class="ph ph--4x3 ph--lime"><span>Immagine progetto</span></div>
+      <div class="project__body">
+        <span class="project__cat">Editorial</span>
+        <h3>Progetto Tre</h3>
+        <p>Cliente — 2025. Una riga di descrizione da sostituire.</p>
+      </div>
+      <span class="project__arrow">↗</span>
+    </article>
+
+    <article class="project reveal tilt" data-cat="motion" data-cursor="view">
+      <div class="ph ph--4x3 ph--dark"><span>Immagine progetto</span></div>
+      <div class="project__body">
+        <span class="project__cat">Motion</span>
+        <h3>Progetto Quattro</h3>
+        <p>Cliente — 2025. Una riga di descrizione da sostituire.</p>
+      </div>
+      <span class="project__arrow">↗</span>
+    </article>
+
+    <article class="project reveal tilt" data-cat="branding" data-cursor="view">
+      <div class="ph ph--4x3 ph--orange"><span>Immagine progetto</span></div>
+      <div class="project__body">
+        <span class="project__cat">Branding</span>
+        <h3>Progetto Cinque</h3>
+        <p>Cliente — 2025. Una riga di descrizione da sostituire.</p>
+      </div>
+      <span class="project__arrow">↗</span>
+    </article>
+
+    <article class="project reveal tilt" data-cat="digital" data-cursor="view">
+      <div class="ph ph--4x3 ph--purple"><span>Immagine progetto</span></div>
+      <div class="project__body">
+        <span class="project__cat">Digital</span>
+        <h3>Progetto Sei</h3>
+        <p>Cliente — 2024. Una riga di descrizione da sostituire.</p>
+      </div>
+      <span class="project__arrow">↗</span>
+    </article>
+  </div>
+  <p class="placeholder-note">[ Progetti segnaposto — mandami i tuoi e li sostituisco ]</p>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact__card reveal">
+    <h2 class="contact__title">
+      <span class="reveal-line">HAI UN <mark class="mark--lime">PROGETTO</mark></span>
+      <span class="reveal-line">IN MENTE?</span>
+    </h2>
+    <a href="mailto:hitodamaa26@gmail.com" class="contact__mail magnetic" data-cursor="mail">hitodamaa26@gmail.com</a>
+    <div class="contact__row">
+      <div><span>Base</span><b>Brescia, Italia</b></div>
+      <div><span>Instagram</span><b><a href="https://instagram.com/hitodamaa_" target="_blank" rel="noopener" data-cursor="link">@hitodamaa_</a></b></div>
+      <div><span>Disponibilità</span><b>Freelance &amp; collaborazioni</b></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span id="year">2026</span> Leonardo Zizza</span>
+  <span>Graphic &amp; Digital Design</span>
+  <a href="#home" data-cursor="link">Torna su ↑</a>
+</footer>
 
 <script src="script.js"></script>
 </body>
