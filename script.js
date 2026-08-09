@@ -101,15 +101,13 @@
     });
   }
 
-  /* ---------------- NAV AUTO-HIDE ---------------- */
+  /* ---------------- NAV (sempre ancorata) ---------------- */
   function navScroll() {
     var nav = document.getElementById('nav');
     if (!nav) return;
-    var last = 0;
+    // la navbar resta sempre visibile: si compatta appena si scrolla
     window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      nav.classList.toggle('is-hidden', y > last && y > 220);
-      last = y;
+      nav.classList.toggle('is-scrolled', window.scrollY > 40);
     }, { passive: true });
   }
 
@@ -208,6 +206,9 @@
       var raf = null;
 
       el.addEventListener('mousemove', function (e) {
+        // non muovere la card finché non è entrata in scena
+        if (el.classList.contains('reveal') && !el.classList.contains('in')) return;
+
         var r = el.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
