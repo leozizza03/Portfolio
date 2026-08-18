@@ -7,8 +7,11 @@
 (function () {
   'use strict';
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isTouch = window.matchMedia('(hover: none)').matches;
+  function mq(query) {
+    return typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+  }
+  var reduced = mq('(prefers-reduced-motion: reduce)');
+  var isTouch = mq('(hover: none)');
 
   /* ---------------- PRELOADER ---------------- */
   function preloader() {
@@ -167,6 +170,68 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------------- RENDER PROGETTI ----------------
+     Costruisce card e filtri leggendo window.PROJECTS da projects.js.
+     Deve girare prima di reveal/tilt/cursor, che agganciano il DOM generato. */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderProjects() {
+    var grid = document.getElementById('projects');
+    var bar = document.getElementById('filters');
+    var data = window.PROJECTS || [];
+    var cats = window.CATEGORIES || {};
+    if (!grid) return;
+
+    if (!data.length) {
+      grid.innerHTML = '<p class="placeholder-note">Nessun progetto in projects.js.</p>';
+      if (bar) bar.innerHTML = '';
+      return;
+    }
+
+    /* filtri: solo le categorie effettivamente usate */
+    if (bar) {
+      var used = [];
+      data.forEach(function (p) {
+        if (p.category && used.indexOf(p.category) === -1) used.push(p.category);
+      });
+      var fhtml = '<button class="filter is-active" data-filter="all" data-cursor="link">Tutti</button>';
+      used.forEach(function (c) {
+        fhtml += '<button class="filter" data-filter="' + esc(c) + '" data-cursor="link">' +
+          esc(cats[c] || c) + '</button>';
+      });
+      bar.innerHTML = used.length > 1 ? fhtml : '';
+    }
+
+    /* card */
+    var tones = ['purple', 'red', 'lime', 'dark'];
+    grid.innerHTML = data.map(function (p, i) {
+      var tag = p.link ? 'a' : 'article';
+      var attrs = p.link ? ' href="' + esc(p.link) + '" target="_blank" rel="noopener"' : '';
+
+      var media = p.image
+        ? '<div class="project__media"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy"></div>'
+        : '<div class="ph ph--4x3 ph--' + tones[i % tones.length] + '"><span>Immagine progetto</span></div>';
+
+      var meta = [p.client, p.year].filter(Boolean).join(' — ');
+      var text = (meta ? esc(meta) + '. ' : '') + esc(p.description || '');
+
+      return '<' + tag + ' class="project reveal tilt" data-cat="' + esc(p.category || '') +
+        '" data-cursor="view"' + attrs + '>' +
+        media +
+        '<div class="project__body">' +
+        (p.category ? '<span class="project__cat">' + esc(cats[p.category] || p.category) + '</span>' : '') +
+        '<h3>' + esc(p.title) + '</h3>' +
+        (text ? '<p>' + text + '</p>' : '') +
+        '</div>' +
+        '<span class="project__arrow">↗</span>' +
+        '</' + tag + '>';
+    }).join('');
+  }
+
   /* ---------------- FILTRO PROGETTI ---------------- */
   function filters() {
     var bar = document.getElementById('filters');
@@ -265,6 +330,7 @@
   /* ---------------- INIT ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
     preloader();
+    renderProjects();   // prima di tutto il resto: genera il DOM dei progetti
     cursor();
     menu();
     navScroll();

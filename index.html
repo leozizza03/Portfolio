@@ -27,7 +27,12 @@
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-  <a href="#home" class="nav__logo" data-cursor="link">LZ<span>*</span></a>
+  <!-- LOGO: metti il tuo file come "logo.svg" accanto a index.html.
+       Quando il logo è al suo posto, togli la classe "is-placeholder". -->
+  <a href="#home" class="nav__logo is-placeholder" data-cursor="link" aria-label="Leonardo Zizza — home">
+    <img class="nav__logo-img" src="logo.svg" alt="Leonardo Zizza">
+    <span class="nav__logo-hint">Logo</span>
+  </a>
   <nav class="nav__links">
     <a href="#about">Chi sono</a>
     <a href="#work">Progetti</a>
@@ -107,83 +112,17 @@
 <section class="work" id="work">
   <div class="work__head">
     <h2 class="h2">SELECTED <mark>WORK</mark></h2>
-    <div class="filters" id="filters">
-      <button class="filter is-active" data-filter="all" data-cursor="link">Tutti</button>
-      <button class="filter" data-filter="branding" data-cursor="link">Branding</button>
-      <button class="filter" data-filter="digital" data-cursor="link">Digital</button>
-      <button class="filter" data-filter="editorial" data-cursor="link">Editorial</button>
-      <button class="filter" data-filter="motion" data-cursor="link">Motion</button>
-    </div>
+    <div class="filters" id="filters"><!-- generati da projects.js --></div>
   </div>
 
-  <div class="projects" id="projects">
-    <article class="project reveal tilt" data-cat="branding" data-cursor="view">
-      <div class="ph ph--4x3 ph--purple"><span>Immagine progetto</span></div>
-      <div class="project__body">
-        <span class="project__cat">Branding</span>
-        <h3>Progetto Uno</h3>
-        <p>Cliente — 2026. Una riga di descrizione da sostituire.</p>
-      </div>
-      <span class="project__arrow">↗</span>
-    </article>
-
-    <article class="project reveal tilt" data-cat="digital" data-cursor="view">
-      <div class="ph ph--4x3 ph--red"><span>Immagine progetto</span></div>
-      <div class="project__body">
-        <span class="project__cat">Digital</span>
-        <h3>Progetto Due</h3>
-        <p>Cliente — 2026. Una riga di descrizione da sostituire.</p>
-      </div>
-      <span class="project__arrow">↗</span>
-    </article>
-
-    <article class="project reveal tilt" data-cat="editorial" data-cursor="view">
-      <div class="ph ph--4x3 ph--lime"><span>Immagine progetto</span></div>
-      <div class="project__body">
-        <span class="project__cat">Editorial</span>
-        <h3>Progetto Tre</h3>
-        <p>Cliente — 2025. Una riga di descrizione da sostituire.</p>
-      </div>
-      <span class="project__arrow">↗</span>
-    </article>
-
-    <article class="project reveal tilt" data-cat="motion" data-cursor="view">
-      <div class="ph ph--4x3 ph--dark"><span>Immagine progetto</span></div>
-      <div class="project__body">
-        <span class="project__cat">Motion</span>
-        <h3>Progetto Quattro</h3>
-        <p>Cliente — 2025. Una riga di descrizione da sostituire.</p>
-      </div>
-      <span class="project__arrow">↗</span>
-    </article>
-
-    <article class="project reveal tilt" data-cat="branding" data-cursor="view">
-      <div class="ph ph--4x3 ph--red"><span>Immagine progetto</span></div>
-      <div class="project__body">
-        <span class="project__cat">Branding</span>
-        <h3>Progetto Cinque</h3>
-        <p>Cliente — 2025. Una riga di descrizione da sostituire.</p>
-      </div>
-      <span class="project__arrow">↗</span>
-    </article>
-
-    <article class="project reveal tilt" data-cat="digital" data-cursor="view">
-      <div class="ph ph--4x3 ph--purple"><span>Immagine progetto</span></div>
-      <div class="project__body">
-        <span class="project__cat">Digital</span>
-        <h3>Progetto Sei</h3>
-        <p>Cliente — 2024. Una riga di descrizione da sostituire.</p>
-      </div>
-      <span class="project__arrow">↗</span>
-    </article>
-  </div>
+  <div class="projects" id="projects"><!-- generati da projects.js --></div>
   <a class="work__cta reveal tilt" href="https://www.instagram.com/hitodamaa_/" target="_blank" rel="noopener" data-cursor="link">
     <span class="work__cta-label">Archivio completo</span>
     <span class="work__cta-title">TUTTI I LAVORI SU <mark class="mark--lime">INSTAGRAM</mark></span>
     <span class="work__cta-handle">@hitodamaa_ ↗</span>
   </a>
 
-  <p class="placeholder-note">[ Progetti segnaposto — mandami i tuoi e li sostituisco ]</p>
+  <p class="placeholder-note">[ Progetti definiti in projects.js ]</p>
 </section>
 
 <!-- ============ CONTACT ============ -->
@@ -210,6 +149,7 @@
   <a href="#home" data-cursor="link">Torna su ↑</a>
 </footer>
 
+<script src="projects.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
