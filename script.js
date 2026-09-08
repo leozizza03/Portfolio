@@ -321,6 +321,23 @@
     });
   }
 
+  /* ---------------- MAIL → GMAIL ----------------
+     I link mailto: aprirebbero il client di posta di sistema (Outlook).
+     Qui vengono riscritti sulla finestra di composizione di Gmail,
+     che si apre in una nuova scheda. */
+  function mailLinks() {
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      var raw = a.getAttribute('href').slice(7);      // via "mailto:"
+      var to = raw.split('?')[0];
+      if (!to) return;
+
+      a.setAttribute('href',
+        'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to));
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    });
+  }
+
   /* ---------------- ANNO FOOTER ---------------- */
   function year() {
     var el = document.getElementById('year');
@@ -340,6 +357,7 @@
     tilt();
     magnetic();
     anchors();
+    mailLinks();
     year();
   });
 })();

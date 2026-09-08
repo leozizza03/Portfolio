@@ -489,6 +489,50 @@ a.project{display:block;color:inherit;}
 }
 .footer a:hover{color:var(--ink);}
 
+/* ---------- Easter egg (Frutiger Aero) ----------
+   Bolla lucida appena percettibile: sboccia solo all'hover. */
+.egg{
+  position:fixed;left:20px;bottom:20px;z-index:870;
+  display:flex;align-items:center;gap:10px;
+  padding:6px;border-radius:999px;
+  opacity:.14;
+  transition:opacity .45s var(--ease), padding .45s var(--ease), background .45s var(--ease), box-shadow .45s var(--ease);
+}
+.egg__orb{
+  width:16px;height:16px;border-radius:50%;flex:0 0 auto;
+  background:
+    radial-gradient(circle at 32% 26%, #ffffff 0 14%, rgba(255,255,255,.5) 22%, transparent 46%),
+    linear-gradient(160deg,#8fe9ff 0%,#39b6ef 52%,#1173c4 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset, 0 2px 10px rgba(38,178,240,.5);
+  animation:eggFloat 5.5s ease-in-out infinite;
+  transition:width .45s var(--ease), height .45s var(--ease), box-shadow .45s var(--ease);
+}
+.egg__label{
+  max-width:0;overflow:hidden;white-space:nowrap;
+  font-size:12px;font-weight:700;letter-spacing:.22em;
+  color:#eafaff;text-shadow:0 0 12px rgba(83,208,255,.9);
+  transition:max-width .5s var(--ease), padding .5s var(--ease);
+}
+.egg:hover{
+  opacity:1;padding:8px 16px 8px 8px;
+  background:linear-gradient(135deg,rgba(20,90,140,.55),rgba(10,40,70,.55));
+  box-shadow:0 0 0 1px rgba(140,225,255,.35), 0 10px 34px rgba(25,150,220,.35);
+  backdrop-filter:blur(10px);
+}
+.egg:hover .egg__orb{
+  width:22px;height:22px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset, 0 0 22px rgba(80,210,255,.85);
+}
+.egg:hover .egg__label{max-width:120px;padding-right:2px;}
+
+@keyframes eggFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+@media (max-width:520px){
+  .egg{left:14px;bottom:14px;opacity:.22;}
+}
+
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(38px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
 .reveal.in{opacity:1;transform:none;}
