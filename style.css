@@ -82,7 +82,6 @@ mark{
   display:inline-block;
 }
 mark.mark--lime{background:var(--lime);color:var(--black);}
-.hl{background:var(--lime);color:var(--black);padding:0 .15em;border-radius:5px;display:inline-block;transform:rotate(-1deg);}
 
 .placeholder-note{
   font-size:12px;
@@ -335,8 +334,6 @@ mark.mark--lime{background:var(--lime);color:var(--black);}
 }
 .card--surface{background:var(--surface);border:1px solid var(--line);}
 .card--purple{background:var(--purple);color:#fff;}
-.card--red{background:var(--red);color:#fff;}
-.card--lime{background:var(--lime);color:var(--black);}
 
 .about__intro{grid-column:span 7;}
 .about__stats{grid-column:span 5;display:flex;flex-direction:column;}
