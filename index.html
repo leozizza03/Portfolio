@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  /* Applica il tema prima che la pagina venga dipinta: senza questo
+     si vedrebbe un lampo scuro prima che script.js entri in gioco. */
+  (function () {
+    var t;
+    try { t = localStorage.getItem('lz-theme'); } catch (e) { t = null; }
+    if (!t) t = (typeof window.matchMedia === 'function' &&
+                 window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body>
 
@@ -27,13 +38,8 @@
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-  <!-- LOGO: metti il tuo file accanto a index.html, poi
-       1) aggiungi src="logo.svg" all'<img> qui sotto
-       2) togli la classe "is-placeholder" dall'<a>
-       Senza src il browser non fa alcuna richiesta: niente 404. -->
-  <a href="#home" class="nav__logo is-placeholder" data-cursor="link" aria-label="Leonardo Zizza — home">
-    <img class="nav__logo-img" alt="Leonardo Zizza">
-    <span class="nav__logo-hint">Logo</span>
+  <a href="#home" class="nav__logo" data-cursor="link" aria-label="Hitodama — home">
+    <img class="nav__logo-img" src="Color.svg" alt="Hitodama">
   </a>
   <nav class="nav__links">
     <a href="#about">Chi sono</a>
@@ -41,15 +47,8 @@
     <a href="#contact">Contatti</a>
   </nav>
   <a href="mailto:hitodamaa26@gmail.com" class="btn btn--sm magnetic" data-cursor="link">Lavoriamo insieme</a>
-  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
 </header>
 
-<div class="menu" id="menu">
-  <a href="#about">Chi sono</a>
-  <a href="#work">Progetti</a>
-  <a href="#contact">Contatti</a>
-  <a href="mailto:hitodamaa26@gmail.com" class="menu__mail">hitodamaa26@gmail.com</a>
-</div>
 
 <main>
 
@@ -92,20 +91,16 @@
 <section class="about" id="about">
   <div class="grid">
     <div class="card card--surface about__intro reveal tilt">
-      <div class="ph ph--16x9"><span>La tua foto</span></div>
-      <h2 class="h2">CHI <mark class="mark--lime">SONO</mark></h2>
-      <p class="placeholder-note">[ Bio — da inserire ]</p>
-      <p>Scrivi qui due o tre righe su di te: il tuo approccio al progetto, i tipi di clienti con cui lavori e cosa ti diverte di più del mestiere. Sostituisci questo testo quando sei pronto.</p>
-    </div>
-
-    <div class="card card--purple about__stats reveal tilt">
-      <h2 class="h2 h2--light">IN <span class="lime">NUMERI</span></h2>
-      <ul class="stats">
-        <li><b class="counter" data-target="5">0</b><span>anni di esperienza</span></li>
-        <li><b class="counter" data-target="40" data-suffix="+">0</b><span>progetti completati</span></li>
-        <li><b class="counter" data-target="20" data-suffix="+">0</b><span>clienti felici</span></li>
-      </ul>
-      <p class="placeholder-note placeholder-note--light">[ Numeri segnaposto — aggiornali ]</p>
+      <div class="about__photo">
+        <img src="images/leonardo.jpeg" alt="Leonardo Zizza" loading="lazy">
+      </div>
+      <div class="about__text">
+        <div class="about__banner">
+          <img src="images/leonardo-2.jpeg" alt="Leonardo Zizza" loading="lazy">
+        </div>
+        <h2 class="h2">CHI <mark class="mark--aqua">SONO</mark></h2>
+        <p>Scrivi qui due o tre righe su di te: il tuo approccio al progetto, i tipi di clienti con cui lavori e cosa ti diverte di più del mestiere. Sostituisci questo testo quando sei pronto.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -114,13 +109,22 @@
 <section class="work" id="work">
   <div class="work__head">
     <h2 class="h2">SELECTED <mark>WORK</mark></h2>
-    <div class="filters" id="filters"><!-- generati da projects.js --></div>
+    <div class="work__tools">
+      <div class="filters" id="filters"><!-- generati da projects.js --></div>
+      <button class="sort" id="sortToggle" type="button" data-cursor="link"
+              aria-label="Cambia ordinamento">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4v16M7 20l-3.2-3.4M7 20l3.2-3.4M17 20V4M17 4l-3.2 3.4M17 4l3.2 3.4"/>
+        </svg>
+        <span id="sortLabel">Più recenti</span>
+      </button>
+    </div>
   </div>
 
   <div class="projects" id="projects"><!-- generati da projects.js --></div>
   <a class="work__cta reveal tilt" href="https://www.instagram.com/hitodamaa_/" target="_blank" rel="noopener" data-cursor="link">
     <span class="work__cta-label">Archivio completo</span>
-    <span class="work__cta-title">TUTTI I LAVORI SU <mark class="mark--lime">INSTAGRAM</mark></span>
+    <span class="work__cta-title">TUTTI I LAVORI SU <mark class="mark--aqua">INSTAGRAM</mark></span>
     <span class="work__cta-handle">@hitodamaa_ ↗</span>
   </a>
 
@@ -131,10 +135,10 @@
 <section class="contact" id="contact">
   <div class="contact__card reveal tilt">
     <h2 class="contact__title">
-      <span class="reveal-line">HAI UN <mark class="mark--lime">PROGETTO</mark></span>
+      <span class="reveal-line">HAI UN <mark class="mark--aqua">PROGETTO</mark></span>
       <span class="reveal-line">IN MENTE?</span>
     </h2>
-    <a href="mailto:hitodamaa26@gmail.com" class="contact__mail magnetic" data-cursor="mail">hitodamaa26@gmail.com</a>
+    <a href="mailto:hitodamaa26@gmail.com" class="contact__mail magnetic" data-cursor="link">hitodamaa26@gmail.com</a>
     <div class="contact__row">
       <div><span>Base</span><b>Brescia, Italia</b></div>
       <div><span>Instagram</span><b><a href="https://instagram.com/hitodamaa_" target="_blank" rel="noopener" data-cursor="link">@hitodamaa_</a></b></div>
@@ -147,19 +151,33 @@
 
 <footer class="footer">
   <span>© <span id="year">2026</span> Leonardo Zizza</span>
-  <span>Graphic &amp; Digital Design</span>
+  <span>Portfolio Hitodama</span>
   <a href="#home" data-cursor="link">Torna su ↑</a>
 </footer>
 
-<!-- ============ EASTER EGG ============
-     Bolla quasi invisibile in basso a sinistra: si illumina solo al passaggio
-     del mouse e porta al sito Frutiger Aero.
-     Quando il sito esiste, cambia l'href qui sotto. -->
-<a class="egg" href="frutiger-aero.html" target="_blank" rel="noopener"
-   aria-label="???" title="???" data-cursor="link">
-  <span class="egg__orb"></span>
-  <span class="egg__label">✧ ??? ✧</span>
-</a>
+<!-- ============ TEMA ============
+     Interruttore chiaro/scuro, in basso a destra. -->
+<button class="theme-toggle" id="themeToggle" type="button"
+        aria-label="Passa alla modalità chiara" title="Modalità chiara" data-cursor="link">
+  <!-- luna crescente: la parte illuminata sta a destra -->
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12.2 2.5a9.5 9.5 0 1 1-8.4 14.02A8.6 8.6 0 0 0 12.2 2.5Z"/>
+  </svg>
+  <!-- sole: disco pieno con otto raggi -->
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.6"/>
+    <g stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <line x1="12" y1="1.6" x2="12" y2="4.2"/>
+      <line x1="12" y1="19.8" x2="12" y2="22.4"/>
+      <line x1="1.6" y1="12" x2="4.2" y2="12"/>
+      <line x1="19.8" y1="12" x2="22.4" y2="12"/>
+      <line x1="4.5" y1="4.5" x2="6.4" y2="6.4"/>
+      <line x1="17.6" y1="17.6" x2="19.5" y2="19.5"/>
+      <line x1="4.5" y1="19.5" x2="6.4" y2="17.6"/>
+      <line x1="17.6" y1="6.4" x2="19.5" y2="4.5"/>
+    </g>
+  </svg>
+</button>
 
 <script src="projects.js"></script>
 <script src="script.js"></script>

@@ -1,7 +1,7 @@
 /* =========================================================
    Leonardo Zizza — Portfolio
-   Interazioni: preloader, cursore custom, menu, reveal,
-   contatori, filtro progetti, tilt 3D, magnetic buttons, nav auto-hide
+   Interazioni: preloader, cursore custom, reveal,
+   filtro progetti, tilt 3D, magnetic buttons, tema chiaro/scuro
    ========================================================= */
 
 (function () {
@@ -12,6 +12,43 @@
   }
   var reduced = mq('(prefers-reduced-motion: reduce)');
   var isTouch = mq('(hover: none)');
+
+  /* ---------------- TEMA CHIARO / SCURO ----------------
+     La preferenza vive su <html data-theme>. Se l'utente non ha mai scelto,
+     si segue l'impostazione di sistema. La scelta viene ricordata,
+     ma in localStorage negato (Safari privato, iframe) il sito funziona uguale. */
+  var THEME_KEY = 'lz-theme';
+
+  function readTheme() {
+    try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  }
+  function saveTheme(v) {
+    try { localStorage.setItem(THEME_KEY, v); } catch (e) { /* ignorato */ }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var toLight = theme === 'dark';
+    btn.setAttribute('aria-label', toLight ? 'Passa alla modalità chiara' : 'Passa alla modalità scura');
+    btn.setAttribute('title', toLight ? 'Modalità chiara' : 'Modalità scura');
+    btn.setAttribute('aria-pressed', String(!toLight));
+  }
+
+  function theme() {
+    var saved = readTheme();
+    var initial = saved || (mq('(prefers-color-scheme: light)') ? 'light' : 'dark');
+    applyTheme(initial);
+
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      saveTheme(next);
+    });
+  }
 
   /* ---------------- PRELOADER ---------------- */
   function preloader() {
@@ -54,53 +91,39 @@
     document.addEventListener('mousemove', function (e) {
       mx = e.clientX; my = e.clientY;
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      wake();
     });
 
-    (function loop() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
+    /* Il loop si ferma quando l'anello ha raggiunto il puntatore e riparte
+       al primo movimento: prima girava a 60fps anche a mouse fermo. */
+    var running = false;
+    function loop() {
+      var dx = mx - rx, dy = my - ry;
+      rx += dx * 0.16;
+      ry += dy * 0.16;
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) { running = false; return; }
       requestAnimationFrame(loop);
-    })();
+    }
+    function wake() {
+      if (running) return;
+      running = true;
+      requestAnimationFrame(loop);
+    }
+    wake();
 
     document.querySelectorAll('[data-cursor]').forEach(function (el) {
       el.addEventListener('mouseenter', function () {
         var type = el.getAttribute('data-cursor');
         if (type === 'view') { ring.classList.add('is-label'); label.textContent = 'View'; }
-        else if (type === 'mail') { ring.classList.add('is-label'); label.textContent = 'Scrivimi'; }
+        else if (type === 'blocked') { ring.classList.add('is-blocked'); }
         else { ring.classList.add('is-active'); }
       });
       el.addEventListener('mouseleave', function () {
-        ring.classList.remove('is-active', 'is-label');
+        ring.classList.remove('is-active', 'is-label', 'is-blocked');
         label.textContent = '';
       });
-    });
-  }
-
-  /* ---------------- MENU MOBILE ---------------- */
-  function menu() {
-    var burger = document.getElementById('burger');
-    var panel = document.getElementById('menu');
-    if (!burger || !panel) return;
-
-    function close() {
-      burger.classList.remove('is-open');
-      panel.classList.remove('is-open');
-      document.body.classList.remove('is-locked');
-    }
-
-    burger.addEventListener('click', function () {
-      var open = panel.classList.toggle('is-open');
-      burger.classList.toggle('is-open', open);
-      document.body.classList.toggle('is-locked', open);
-    });
-
-    panel.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', close);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
     });
   }
 
@@ -135,41 +158,6 @@
     });
   }
 
-  /* ---------------- CONTATORI ---------------- */
-  function counters() {
-    var els = document.querySelectorAll('.counter');
-    if (!els.length) return;
-
-    function run(el) {
-      var target = parseFloat(el.getAttribute('data-target')) || 0;
-      var suffix = el.getAttribute('data-suffix') || '';
-      var dur = 1400, start = performance.now();
-      function step(now) {
-        var p = Math.min((now - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + (p === 1 ? suffix : '');
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-
-    if (!('IntersectionObserver' in window) || reduced) {
-      els.forEach(function (el) {
-        el.textContent = el.getAttribute('data-target') + (el.getAttribute('data-suffix') || '');
-      });
-      return;
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        run(e.target);
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.5 });
-    els.forEach(function (el) { io.observe(el); });
-  }
-
   /* ---------------- RENDER PROGETTI ----------------
      Costruisce card e filtri leggendo window.PROJECTS da projects.js.
      Deve girare prima di reveal/tilt/cursor, che agganciano il DOM generato. */
@@ -177,6 +165,13 @@
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  /* category accetta una stringa o un array: un progetto può stare
+     in più categorie e comparire sotto più filtri. */
+  function catsOf(p) {
+    if (!p.category) return [];
+    return Array.isArray(p.category) ? p.category : [p.category];
   }
 
   function renderProjects() {
@@ -196,9 +191,12 @@
     if (bar) {
       var used = [];
       data.forEach(function (p) {
-        if (p.category && used.indexOf(p.category) === -1) used.push(p.category);
+        catsOf(p).forEach(function (cat) {
+          if (used.indexOf(cat) === -1) used.push(cat);
+        });
       });
-      var fhtml = '<button class="filter is-active" data-filter="all" data-cursor="link">Tutti</button>';
+      var fhtml = '<span class="filters__thumb" aria-hidden="true"></span>' +
+        '<button class="filter is-active" data-filter="all" data-cursor="link">Tutti</button>';
       used.forEach(function (c) {
         fhtml += '<button class="filter" data-filter="' + esc(c) + '" data-cursor="link">' +
           esc(cats[c] || c) + '</button>';
@@ -207,29 +205,69 @@
     }
 
     /* card */
-    var tones = ['purple', 'red', 'lime', 'dark'];
+    var tones = ['deep', 'teal', 'aqua', 'dark'];
     grid.innerHTML = data.map(function (p, i) {
       var tag = p.link ? 'a' : 'article';
       var attrs = p.link ? ' href="' + esc(p.link) + '" target="_blank" rel="noopener"' : '';
 
+      /* zoom facoltativo per immagine: passa da una variabile CSS così
+         l'ingrandimento al passaggio del mouse continua a funzionare sopra. */
+      var zoom = p.zoom ? ' style="--zoom:' + (parseFloat(p.zoom) || 1) + '"' : '';
+
       var media = p.image
-        ? '<div class="project__media"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy"></div>'
+        ? '<div class="project__media"' + zoom + '><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy"></div>'
         : '<div class="ph ph--4x3 ph--' + tones[i % tones.length] + '"><span>Immagine progetto</span></div>';
 
       var meta = [p.client, p.year].filter(Boolean).join(' — ');
       var text = (meta ? esc(meta) + '. ' : '') + esc(p.description || '');
 
-      return '<' + tag + ' class="project reveal tilt" data-cat="' + esc(p.category || '') +
-        '" data-cursor="view"' + attrs + '>' +
+      var list = catsOf(p);
+      var badges = list.map(function (cat) {
+        return '<span class="project__cat">' + esc(cats[cat] || cat) + '</span>';
+      }).join('');
+
+      return '<' + tag + ' class="project reveal tilt" style="--i:' + i + '" data-cat="' + esc(list.join(' ')) +
+        '" data-cursor="' + (p.wip ? 'blocked' : 'view') + '"' + attrs + '>' +
         media +
         '<div class="project__body">' +
-        (p.category ? '<span class="project__cat">' + esc(cats[p.category] || p.category) + '</span>' : '') +
+        (badges ? '<div class="project__cats">' + badges + '</div>' : '') +
         '<h3>' + esc(p.title) + '</h3>' +
         (text ? '<p>' + text + '</p>' : '') +
         '</div>' +
-        '<span class="project__arrow">↗</span>' +
+        /* la freccia ha senso solo se la card porta da qualche parte */
+        (p.link ? '<span class="project__arrow">↗</span>' : '') +
+        (p.wip ? '<span class="project__wip" title="Work in progress" aria-label="Work in progress">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+              /* clessidra: profilo a due triangoli + sabbia già scesa in basso */
+              '<path class="glass" d="M7 3h10M7 21h10M8 3v3.2c0 1.6 1.1 2.6 2.6 4.1.9.9.9 1.5 0 2.4C9.1 14.2 8 15.2 8 16.8V21M16 3v3.2c0 1.6-1.1 2.6-2.6 4.1-.9.9-.9 1.5 0 2.4 1.5 1.5 2.6 2.5 2.6 4.1V21"/>' +
+              '<path class="sand" d="M9.6 19.4c0-1.3 1-2 2.4-2s2.4.7 2.4 2z"/>' +
+            '</svg>' +
+            '<em>Work in progress</em>' +
+          '</span>' : '') +
         '</' + tag + '>';
     }).join('');
+  }
+
+  /* ---------------- ORDINAMENTO ----------------
+     La lista in projects.js è dal più vecchio al più nuovo. L'ordine a schermo
+     si ribalta via CSS (proprietà order) invece che ricostruendo le card,
+     così restano attivi tilt, reveal e cursore già agganciati. */
+  function sorting() {
+    var grid = document.getElementById('projects');
+    var btn = document.getElementById('sortToggle');
+    var label = document.getElementById('sortLabel');
+    if (!grid || !btn) return;
+
+    function apply(desc) {
+      grid.classList.toggle('is-desc', desc);
+      btn.classList.toggle('is-asc', !desc);
+      if (label) label.textContent = desc ? 'Più recenti' : 'Meno recenti';
+    }
+
+    apply(true);   // di default si parte dai lavori più recenti
+    btn.addEventListener('click', function () {
+      apply(!grid.classList.contains('is-desc'));
+    });
   }
 
   /* ---------------- FILTRO PROGETTI ---------------- */
@@ -239,16 +277,35 @@
     if (!bar || !grid) return;
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
 
+    /* l'indicatore si sposta sotto la voce attiva: va misurato dal layout,
+       perché ogni etichetta ha una larghezza diversa */
+    var thumb = bar.querySelector('.filters__thumb');
+    function moveThumb() {
+      var active = bar.querySelector('.filter.is-active');
+      if (!thumb || !active) return;
+      thumb.style.width = active.offsetWidth + 'px';
+      thumb.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    }
+    moveThumb();
+    /* al primo giro il layout può non essere ancora calcolato: si rimisura
+       al frame successivo e quando i font sono pronti, perché la larghezza
+       dell'indicatore dipende da quella del testo */
+    requestAnimationFrame(moveThumb);
+    window.addEventListener('resize', moveThumb);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+
     bar.addEventListener('click', function (e) {
       var btn = e.target.closest('.filter');
       if (!btn) return;
 
       bar.querySelectorAll('.filter').forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
+      moveThumb();
 
       var f = btn.getAttribute('data-filter');
       cards.forEach(function (card) {
-        var match = f === 'all' || card.getAttribute('data-cat') === f;
+        var own = (card.getAttribute('data-cat') || '').split(' ');
+        var match = f === 'all' || own.indexOf(f) !== -1;
         card.style.opacity = '0';
         card.style.transform = 'scale(.96)';
         setTimeout(function () {
@@ -285,9 +342,12 @@
         });
       });
 
+      el.addEventListener('mouseenter', function () { el.style.willChange = 'transform'; });
+
       el.addEventListener('mouseleave', function () {
         if (raf) cancelAnimationFrame(raf);
         el.style.transform = '';
+        el.style.willChange = '';
       });
     });
   }
@@ -346,14 +406,14 @@
 
   /* ---------------- INIT ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
+    theme();            // per primo: evita il lampo di tema sbagliato
     preloader();
     renderProjects();   // prima di tutto il resto: genera il DOM dei progetti
     cursor();
-    menu();
     navScroll();
     reveal();
-    counters();
     filters();
+    sorting();
     tilt();
     magnetic();
     anchors();
