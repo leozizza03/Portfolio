@@ -57,9 +57,9 @@ window.PROJECTS = [
   {
     title: 'Garden State',
     category: 'branding',
-    client: 'Garden State',
+    client: 'Progetto cliente',
     year: 2026,
-    description: 'Identità visiva — logo e tipografia — per la band indie rock bresciana Garden State, i miei primi veri clienti.',
+    description: 'Identità visiva, logo e tipografia per la band indie rock bresciana Garden State, i miei primi veri clienti.',
     image: 'images/garden-state.png',
     zoom: 1.15,
     link: 'https://www.instagram.com/hitodamaa_/p/DVwosW-iKD9/'
@@ -84,13 +84,14 @@ window.PROJECTS = [
     link: ''
   },
   {
-    title: 'Progetto Sei',
+    /* titolo ancora da definire */
+    title: '[ ... ]',
     wip: true,
-    category: 'digital',
-    client: 'Cliente',
-    year: 2024,
-    description: 'Una riga di descrizione da sostituire.',
-    image: '',
+    category: 'motion',
+    client: 'Progetto d\'esame LABA',
+    year: 2026,
+    description: 'Animazione in tecnica mista, realizzata per l\'esame di After Effects.',
+    image: 'images/motion.png',
     link: ''
   }
 ];
